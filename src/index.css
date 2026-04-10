@@ -2,20 +2,20 @@
 @import "tw-animate-css";
 
 :root {
-  --bg: #16171D;
-  --fg: #EDEDED;
-  --accent: #1d1e26;
-  --muted: #5c5757;
-  --muted-fg: #A0A0A0;
+  --bg: oklch(16.886% 0.00208 286.046);
+  --fg: oklch(94.611% 0.00011 271.152);
+  --accent: oklch(22.296% 0.00387 285.993);
+  --muted: oklch(46.149% 0.00649 16.948);
+  --muted-fg: oklch(70.576% 0.00008 271.152);
 
-  --primary-bg: #4F46E5;
-  --secondary-bg: #3bf6ae;
+  --primary-bg: oklch(86.605% 0.17718 161.756);
+  --secondary-bg: oklch(51.058% 0.23015 276.976);
 
-  --light: #f7f3f3;
-  --dark: #0d0d10;
-  --success: #22c55e;
-  --error: #ef4444;
-  --warning: #facc15;
+  --light: oklch(96.723% 0.00426 15.811);
+  --dark: oklch(16.048% 0.0063 285.635);
+  --success: oklch(72.276% 0.19199 149.6);
+  --error: oklch(63.681% 0.20784 25.315);
+  --warning: oklch(86.055% 0.17305 91.942);
 
   --font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
 }
