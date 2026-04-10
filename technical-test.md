@@ -16,13 +16,13 @@ architecture rather than backend configuration, you must simulate all API intera
 (Mocking).
 Technology Stack:
 - Framework: React with modern features (Hooks) and TypeScript. (Vite or Next.js
-are preferred).
+are preferred). ✅
 - State Management: Use a solution you consider appropriate for an enterprise
 scale (e.g., Zustand, Redux Toolkit, or Context API with useReducer).
 - Component Library: You may use an existing library (e.g., Fluent UI, Material-UI,
-Tailwind CSS) or design your own custom components.
+Tailwind CSS) or design your own custom components. ✅
 - Performance: Implement Code Splitting and Lazy Loading for heavy
-components or routes.
+components or routes. ✅
 - Testing: Vitest or Jest combined with React Testing Library. ✅
 
 ---
@@ -60,11 +60,11 @@ Use the following JSON structure as your initial data source:
 
 2. Upload Form (POST Simulation)
 
-- Create a file upload component with Drag \& Drop support.
+- Create a file upload component with Drag \& Drop support. ✅
 - Simulation Logic: When a file is "uploaded," the app must wait 2 seconds (using a
-Promise or setTimeout) before adding the file to the list with a unique ID.
+Promise or setTimeout) before adding the file to the list with a unique ID. ✅
 - The UI must display a progress indicator (simulated) and clear states for Loading,
-Success, and Error.
+Success, and Error. ✅
 
 3. Accessibility (A11y)
 - Ensure full keyboard navigation support (Focus management, Tab order).
