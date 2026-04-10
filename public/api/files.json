@@ -1,0 +1,12 @@
+[
+  { "id": 1, "name": "vibration_analysis_01.pdf", "size": "2.4MB", "type": "Vibration", "date": "2023-10-01" },
+  { "id": 2, "name": "motor_thermal_B.csv", "size": "1.1MB", "type": "Thermal", "date": "2023-10-02" },
+  { "id": 3, "name": "bearing_wear_2023.xlsx", "size": "3.2MB", "type": "Wear", "date": "2023-10-03" },
+  { "id": 4, "name": "alignment_report_A.pdf", "size": "1.8MB", "type": "Alignment", "date": "2023-10-04" },
+  { "id": 5, "name": "lubrication_analysis_C.csv", "size": "900KB", "type": "Lubrication", "date": "2023-10-05" },
+  { "id": 6, "name": "vibration_analysis_02.pdf", "size": "2.6MB", "type": "Vibration", "date": "2023-10-06" },
+  { "id": 7, "name": "motor_thermal_C.csv", "size": "1.3MB", "type": "Thermal", "date": "2023-10-07" },
+  { "id": 8, "name": "bearing_wear_2024.xlsx", "size": "3.5MB", "type": "Wear", "date": "2023-10-08" },
+  { "id": 9, "name": "alignment_report_B.pdf", "size": "1.9MB", "type": "Alignment", "date": "2023-10-09" },
+  { "id": 10, "name": "lubrication_analysis_D.csv", "size": "850KB", "type": "Lubrication", "date": "2023-10-10" }
+]

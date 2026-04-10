@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --bg: #16171D;
+  --fg: #EDEDED;
+  --accent: #1d1e26;
+  --muted: #5c5757;
+  --muted-fg: #A0A0A0;
+
+  --primary-bg: #4F46E5;
+  --secondary-bg: #3bf6ae;
+
+  --light: #f7f3f3;
+  --dark: #0d0d10;
+  --success: #22c55e;
+  --error: #ef4444;
+  --warning: #facc15;
+
+  --font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+@theme {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-muted-fg: var(--muted-fg);
+
+  --color-primary-bg: var(--primary-bg);
+  --color-secondary-bg: var(--secondary-bg);
+
+  --color-light: var(--light);
+  --color-dark: var(--dark);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-warning: var(--warning);
+
+  --font-body: var(--font-family);
+}
