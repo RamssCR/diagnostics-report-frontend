@@ -13,6 +13,7 @@ export const variants = cva(
         sm: 'px-3 py-1.5 text-xs',
         md: 'px-4 py-2 text-sm',
         lg: 'px-6 py-3 text-base',
+        icon: 'p-0 size-8',
       },
     },
     defaultVariants: {
