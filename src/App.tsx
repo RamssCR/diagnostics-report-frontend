@@ -1,3 +1,12 @@
+import { FileUploader } from '@components/file-uploader/FileUploader'
+import { Layout } from '@layouts/Layout'
+
 export const App = () => {
-  return <h1 className="text-3xl font-bold">Diagnostic Report Manager</h1>
+  return (
+    <main className="w-full min-h-screen flex flex-col">
+      <Layout>
+        <FileUploader />
+      </Layout>
+    </main>
+  )
 }
