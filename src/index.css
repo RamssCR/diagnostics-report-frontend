@@ -2,11 +2,14 @@
 @import "tw-animate-css";
 
 :root {
-  --bg: oklch(16.886% 0.00208 286.046);
+  --bg: oklch(14.806% 0.01015 254.705);
   --fg: oklch(94.611% 0.00011 271.152);
   --accent: oklch(22.296% 0.00387 285.993);
   --muted: oklch(46.149% 0.00649 16.948);
   --muted-fg: oklch(70.576% 0.00008 271.152);
+  --ring: oklch(86.605% 0.17718 161.756);
+  --popover: oklch(14.806% 0.01015 254.705);
+  --popover-fg: oklch(94.611% 0.00011 271.152);
 
   --primary-bg: oklch(86.605% 0.17718 161.756);
   --secondary-bg: oklch(51.058% 0.23015 276.976);
@@ -26,6 +29,9 @@
   --color-accent: var(--accent);
   --color-muted: var(--muted);
   --color-muted-fg: var(--muted-fg);
+  --color-ring: var(--ring);
+  --color-popover: var(--popover);
+  --color-popover-fg: var(--popover-fg);
 
   --color-primary-bg: var(--primary-bg);
   --color-secondary-bg: var(--secondary-bg);
