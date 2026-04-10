@@ -1,23 +1,6 @@
 import { Component, type ReactNode } from 'react'
+import { Button } from '@components/ui/Button'
 import { X } from 'lucide-react'
-
-/**
- * A simple error page component that displays a user-friendly message
- * when an error occurs in the application. This component is used as
- * a fallback UI in the ErrorBoundary component.
- * @returns A JSX element representing the error page.
- */
-const ErrorPage = () => (
-  <div className="flex flex-col items-center justify-center h-screen px-9">
-    <X className="size-16 p-4 rounded-full bg-error/10 text-error mb-4" />
-    <h1 className="text-2xl font-semibold mb-2 text-center">
-      Something went wrong.
-    </h1>
-    <p className="text-muted-fg/80 text-center">
-      Please try refreshing the page or contact support if the problem persists.
-    </p>
-  </div>
-)
 
 /**
  * A React error boundary component that catches JavaScript errors
@@ -39,8 +22,32 @@ export class ErrorBoundary extends Component<{ children: ReactNode }> {
     return { hasError: true }
   }
 
+  /**
+   * Retries rendering the child components by resetting the error state.
+   * This allows the user to attempt to recover from the error without
+   * needing to refresh the entire page.
+   */
+  handleRetry = () => {
+    this.setState({ hasError: false, error: undefined })
+  }
+
   render() {
-    if (this.state.hasError) return <ErrorPage />
+    if (this.state.hasError)
+      return (
+        <div className="flex flex-col items-center justify-center h-screen px-9">
+          <X className="size-16 p-4 rounded-full bg-error/10 text-error mb-4" />
+          <h1 className="text-2xl font-semibold mb-2 text-center">
+            Something went wrong.
+          </h1>
+          <p className="text-muted-fg/80 text-center">
+            Please try refreshing the page or contact support if the problem
+            persists.
+          </p>
+          <Button onClick={this.handleRetry} className="mt-6 px-6">
+            Retry
+          </Button>
+        </div>
+      )
     return this.props.children
   }
 }
