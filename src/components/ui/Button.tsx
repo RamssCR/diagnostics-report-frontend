@@ -2,7 +2,10 @@ import { variants, type ButtonVariants } from '@variants/button'
 import type { ButtonHTMLAttributes } from 'react'
 import { classMerger } from '@utils/classMerger'
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & ButtonVariants
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &
+  ButtonVariants & {
+    asChild?: boolean
+  }
 
 /**
  * Base component for all buttons.
@@ -11,15 +14,20 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & ButtonVariants
  * @returns A styled button component.
  */
 export const Button = ({
-  type = 'button',
   variant,
   size,
   className,
+  type = 'button',
+  asChild = false,
   ...props
-}: ButtonProps) => (
-  <button
-    type={type}
-    className={classMerger(variants({ variant, size }), className)}
-    {...props}
-  />
-)
+}: ButtonProps) => {
+  const Component = asChild ? 'span' : 'button'
+
+  return (
+    <Component
+      type={type}
+      className={classMerger(variants({ variant, size }), className)}
+      {...props}
+    />
+  )
+}
