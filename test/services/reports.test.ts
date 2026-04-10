@@ -1,10 +1,10 @@
 import { describe, expect, test, vi } from 'vitest'
 import { apiClient } from '@plugins/axios'
-import { getReports } from '@services/reports'
+import { getReports, uploadReport } from '@services/reports'
 
 vi.mock('@plugins/axios')
 
-describe('getReports', () => {
+describe('Reports Service', () => {
   test('should fetch and return reports', async () => {
     const mockData = [
       {
@@ -29,5 +29,21 @@ describe('getReports', () => {
 
     expect(apiClient.get).toHaveBeenCalledWith('/reports')
     expect(reports).toEqual(mockData)
+  })
+
+  test('should simulate file upload and return a report', async () => {
+    vi.useFakeTimers()
+    const mockFile = new File(['dummy content'], 'example.txt', {
+      type: 'text/plain',
+    })
+
+    const uploadPromise = uploadReport(mockFile)
+    vi.advanceTimersByTime(2000)
+
+    const report = await uploadPromise
+    expect(report).toMatchObject({
+      name: 'example.txt',
+      type: 'text/plain',
+    })
   })
 })
