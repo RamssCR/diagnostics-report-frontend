@@ -27,7 +27,7 @@ describe('Reports Service', () => {
 
     const reports = await getReports()
 
-    expect(apiClient.get).toHaveBeenCalledWith('/reports')
+    expect(apiClient.get).toHaveBeenCalledWith('/reports.json')
     expect(reports).toEqual(mockData)
   })
 

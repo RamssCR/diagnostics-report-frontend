@@ -8,6 +8,12 @@ vi.mock('@services/reports', () => ({
   uploadReport: vi.fn(),
 }))
 
+vi.mock('@hooks/useReportsContext', () => ({
+  useReportsContext: () => ({
+    addReport: uploadReport,
+  }),
+}))
+
 vi.mock('sonner', () => ({
   toast: {
     success: vi.fn(),

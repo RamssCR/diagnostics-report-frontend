@@ -7,6 +7,11 @@ vi.mock('@hooks/useDragDrop')
 vi.mock('@services/reports', () => ({
   uploadFile: vi.fn(),
 }))
+vi.mock('@hooks/useReportsContext', () => ({
+  useReportsContext: () => ({
+    addReport: vi.fn().mockResolvedValue({ id: '123', name: 'example.txt' }),
+  }),
+}))
 
 describe('FileUploader Component', () => {
   test('renders FileBrowser when no file is selected', () => {
