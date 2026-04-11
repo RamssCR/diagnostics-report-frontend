@@ -1,13 +1,32 @@
+import { LoadingReports, NoReports } from './Fallbacks'
 import { Header } from './Header'
 import { ReportCounter } from './ReportCounter'
+import { ReportItem } from './ReportItem'
 import { SearchBar } from './SearchBar'
+import { useReportsContext } from '@hooks/useReportsContext'
 
+/**
+ * The main component for displaying and managing reports.
+ * @returns The reports section.
+ */
 export const Reports = () => {
+  const { counter, filterByName, loading, reports } = useReportsContext()
+
   return (
     <section className="w-full flex flex-col gap-4 mt-10">
       <Header />
-      <ReportCounter />
-      <SearchBar />
+      <ReportCounter counter={counter} loading={loading} />
+      <SearchBar filter={filterByName} />
+      {loading ? (
+        <LoadingReports />
+      ) : (
+        <div className="w-full flex flex-col gap-4 mt-4 mb-8">
+          {reports.map((report) => (
+            <ReportItem key={report.id} {...report} />
+          ))}
+        </div>
+      )}
+      {!loading && counter === 0 && <NoReports />}
     </section>
   )
 }
