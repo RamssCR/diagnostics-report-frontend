@@ -1,0 +1,39 @@
+import { Calendar, File, HardDrive } from 'lucide-react'
+import type { Report } from '@schemas/reports'
+import { formatDate } from '@utils/formatters'
+
+/**
+ * Component to display a single report item in the reports list.
+ * @param props - The properties of the report item, including date, name, size, and type.
+ * @returns A JSX element representing the report item.
+ */
+export const ReportItem = ({ date, name, size, type }: Report) => (
+  <article
+    className="w-full border border-muted/25 bg-fg/5 py-3 px-4 rounded-lg flex items-center justify-between"
+    aria-label={`Diagnostic report for file ${name}`}
+  >
+    <section className="flex items-center gap-4">
+      <div className="size-10 bg-primary-bg/10 p-2 rounded-md flex items-center justify-center">
+        <File className="size-6 text-primary-bg" />
+      </div>
+      <section className="flex flex-col items-start gap-1">
+        <div className="flex flex-col items-start gap-1 font-mono">
+          <h3 className="text-sm font-medium text-fg">{name}</h3>
+        </div>
+        <section className="flex items-center gap-4">
+          <div className="flex items-center gap-1.5">
+            <HardDrive className="size-4 text-muted-fg/75" />
+            <span className="text-xs text-muted-fg/75">{size}</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <Calendar className="size-4 text-muted-fg/75" />
+            <span className="text-xs text-muted-fg/75">{formatDate(date)}</span>
+          </div>
+        </section>
+      </section>
+    </section>
+    <span className="bg-primary-bg/10 block border border-primary-bg text-primary-bg text-[0.75em] font-medium px-3 py-0.75 rounded-full">
+      {type}
+    </span>
+  </article>
+)
