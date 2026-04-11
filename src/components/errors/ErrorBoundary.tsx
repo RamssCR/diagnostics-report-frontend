@@ -12,14 +12,17 @@ import { X } from 'lucide-react'
  * component to handle errors gracefully.
  */
 export class ErrorBoundary extends Component<{ children: ReactNode }> {
-  state = { hasError: false }
+  state = { hasError: false, error: undefined } as {
+    hasError: boolean
+    error?: Error
+  }
 
   /**
    * Updates the state to indicate an error has occurred.
    * @returns An object with hasError set to true.
    */
-  static getDerivedStateFromError() {
-    return { hasError: true }
+  static getDerivedStateFromError(error: Error) {
+    return { hasError: true, error }
   }
 
   /**
@@ -43,6 +46,11 @@ export class ErrorBoundary extends Component<{ children: ReactNode }> {
             Please try refreshing the page or contact support if the problem
             persists.
           </p>
+          {import.meta.env.DEV && (
+            <span className="mt-4 p-4 bg-error/10 rounded text-sm text-error text-center w-full max-w-xl font-mono">
+              {this.state.error?.message}
+            </span>
+          )}
           <Button onClick={this.handleRetry} className="mt-6 px-6">
             Retry
           </Button>
