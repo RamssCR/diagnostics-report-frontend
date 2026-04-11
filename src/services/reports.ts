@@ -7,7 +7,7 @@ import { formatBytes } from '@utils/formatters'
  * @returns A promise that resolves to an array of Report objects fetched from the API.
  */
 export const getReports = async (): Promise<Report[]> => {
-  const { data } = await apiClient.get('/reports')
+  const { data } = await apiClient.get('/reports.json')
   return report.array().parse(data)
 }
 
@@ -23,7 +23,7 @@ export const uploadReport = async (file: File): Promise<Report> => {
     id: Math.floor(Math.random() * 1000000),
     name: file.name,
     size: formatBytes(file.size),
-    type: file.type,
+    type: file.type || 'Unknown',
     date: new Date().toLocaleDateString('en-US'),
   } satisfies Report
 }
