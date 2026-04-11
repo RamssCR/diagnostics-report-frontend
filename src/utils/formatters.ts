@@ -10,3 +10,15 @@ export const formatBytes = (bytes: number): string => {
   const i = Math.floor(Math.log(bytes) / Math.log(k))
   return `${Number.parseFloat((bytes / k ** i).toFixed(1))} ${SIZES[i]}`
 }
+
+/**
+ * Formats a locale date string into a more readable format.
+ * @param localeDate - The locale date string to format.
+ * @returns The formatted date string.
+ */
+export const formatDate = (localeDate: string): string =>
+  new Date(localeDate).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  })
