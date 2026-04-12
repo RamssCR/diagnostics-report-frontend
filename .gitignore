@@ -33,6 +33,7 @@ stats.html
 build/
 .next/
 .firebase/
+bundle-analysis.html
 
 # Coverage reports
 coverage/
