@@ -13,17 +13,17 @@ export const ReportItem = ({ date, name, size, type }: Report) => {
 
   return (
     <article
-      className="w-full border border-muted/25 bg-fg/5 py-3 px-4 rounded-lg flex items-center justify-between"
+      className="w-full border border-muted/25 bg-fg/5 py-3 px-4 rounded-lg gap-2 flex items-center justify-between"
       aria-label={`Diagnostic report for file ${name}`}
     >
-      <section className="flex items-center gap-4">
+      <section className="w-full flex items-center gap-4 max-w-[14.5em] min-[520px]:max-w-max line-clamp-1">
         <div className="size-10 bg-primary-bg/10 p-2 rounded-md flex items-center justify-center">
           {strategy.icon}
         </div>
         <section className="flex flex-col items-start gap-1">
-          <div className="flex flex-col items-start gap-1 font-mono">
-            <h3 className="text-sm font-medium text-fg">{name}</h3>
-          </div>
+          <h3 className="text-sm font-medium text-fg wrap-break-words line-clamp-1 font-mono">
+            {name}
+          </h3>
           <section className="flex items-center gap-4">
             <div className="flex items-center gap-1.5">
               <HardDrive className="size-4 text-muted-fg/75" />
