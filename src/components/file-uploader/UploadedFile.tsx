@@ -5,6 +5,7 @@ import { Spinner } from '@components/ui/Spinner'
 import { formatBytes } from '@utils/formatters'
 import { toast } from 'sonner'
 import { useReportsContext } from '@hooks/useReportsContext'
+import { getFileStrategy } from '@helpers/fileStrategy'
 
 type UploadedFileProps = {
   file: File
@@ -31,6 +32,16 @@ export default function UploadedFile({ file, onRemove }: UploadedFileProps) {
    */
   const handleUpload = () =>
     startTransition(async () => {
+      const strategy = getFileStrategy(file.name)
+      const validation = strategy.validate(file)
+
+      if (!validation.valid) {
+        toast.error(
+          validation?.message ??
+            'Invalid file. Please select a different file.',
+        )
+        return
+      }
       setFileStatus({ loading: true, success: false, error: false })
 
       try {
