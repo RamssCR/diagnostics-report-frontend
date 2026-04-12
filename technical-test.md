@@ -31,11 +31,11 @@ components or routes. ✅
 The application should align with professional industry standards:
 
 - Performance: Efficient rendering, stable dependency arrays, and optimized state
-updates.
+updates. ✅
 - Maintainability: Modular code structure, component reusability, and a clear
 separation of concerns (Logic vs. UI). ✅
 - Scalability: A design capable of supporting larger datasets or additional diagnostic
-features.
+features. ✅
 - Reliability: Robust error handling and clear user feedback mechanisms for failed
 operations. ✅
 - Security: Follow frontend best practices to avoid common vulnerabilities like XSS. ✅
@@ -55,8 +55,8 @@ Use the following JSON structure as your initial data source: ✅
 ]
 ```
 
-- Render the list efficiently.
-- Implement a real-time search filter by report name.
+- Render the list efficiently. ✅
+- Implement a real-time search filter by report name. ✅
 
 2. Upload Form (POST Simulation)
 
@@ -67,7 +67,7 @@ Promise or setTimeout) before adding the file to the list with a unique ID. ✅
 Success, and Error. ✅
 
 3. Accessibility (A11y)
-- Ensure full keyboard navigation support (Focus management, Tab order).
+- Ensure full keyboard navigation support (Focus management, Tab order). ✅
 - Status updates (e.g., "Upload successful") and error messages must be perceivable
 by screen readers using appropriate ARIA live regions. ✅
 
@@ -83,7 +83,7 @@ gracefully. ✅
 
 ## Submission Instructions
 1. Upload your code to a public GitHub repository.
-2. Include a README.md file containing:
+2. Include a README.md file containing: ✅
   - Clear instructions on how to run the project locally.
   - A brief explanation of your architectural decisions and chosen patterns.
   - Technical Discussion: How would you scale this file upload system if the
