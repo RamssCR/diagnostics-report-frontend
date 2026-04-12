@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => {
     },
     build: {
       sourcemap: !isProduction,
-      minify: !isProduction ? 'esbuild' : false,
+      minify: !isProduction ? false : 'oxc',
       rolldownOptions: {
         output: {
           advancedChunks: {
