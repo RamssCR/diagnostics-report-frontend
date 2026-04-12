@@ -38,7 +38,7 @@ export default defineConfig(({ mode }) => {
       environment: 'jsdom',
       setupFiles: ['test/setupTests.ts'],
       include: ['test/**/*.test.{ts,tsx}'],
-      reporters: ['default', 'html'],
+      reporters: ['dot'],
       coverage: {
         provider: 'v8',
         reporter: ['text', 'lcov'],
