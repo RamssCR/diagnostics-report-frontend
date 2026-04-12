@@ -90,7 +90,12 @@ describe('useApi', () => {
 
   test('displays a generic error message if no zod error message is available', async () => {
     const mockZodError = new ZodError([
-      { message: null, path: [''], code: 'invalid_type', expected: 'string' },
+      {
+        message: null as unknown as string,
+        path: [''],
+        code: 'invalid_type',
+        expected: 'string',
+      },
     ])
     const mockRequestFn = vi.fn().mockRejectedValue(mockZodError)
     const { result } = renderHook(() => useApi(mockRequestFn))

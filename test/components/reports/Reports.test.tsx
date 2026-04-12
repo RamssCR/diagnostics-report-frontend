@@ -2,6 +2,7 @@ import { describe, expect, test, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { Reports } from '@components/reports/Reports'
 import { useReportsActions, useReportsState } from '@hooks/useReportsContext'
+import type { ReportsActionsContextType } from '@contexts/ReportsContext'
 
 vi.mock('@hooks/useReportsContext')
 
@@ -33,7 +34,9 @@ describe('Reports Component', () => {
 
   test('renders the header and report counter', () => {
     vi.mocked(useReportsState).mockReturnValue(mockState)
-    vi.mocked(useReportsActions).mockReturnValue(mockActions)
+    vi.mocked(useReportsActions).mockReturnValue(
+      mockActions as unknown as ReportsActionsContextType,
+    )
 
     render(<Reports />)
     expect(screen.getByText('Reports')).toBeDefined()
@@ -42,7 +45,9 @@ describe('Reports Component', () => {
 
   test('renders the search bar', () => {
     vi.mocked(useReportsState).mockReturnValue(mockState)
-    vi.mocked(useReportsActions).mockReturnValue(mockActions)
+    vi.mocked(useReportsActions).mockReturnValue(
+      mockActions as unknown as ReportsActionsContextType,
+    )
 
     render(<Reports />)
     expect(screen.getByPlaceholderText('Search reports...')).toBeDefined()
@@ -50,7 +55,9 @@ describe('Reports Component', () => {
 
   test('renders report items', () => {
     vi.mocked(useReportsState).mockReturnValue(mockState)
-    vi.mocked(useReportsActions).mockReturnValue(mockActions)
+    vi.mocked(useReportsActions).mockReturnValue(
+      mockActions as unknown as ReportsActionsContextType,
+    )
 
     render(<Reports />)
     expect(screen.getByText('Report 1')).toBeDefined()
@@ -63,7 +70,9 @@ describe('Reports Component', () => {
       loading: true,
       reports: [],
     })
-    vi.mocked(useReportsActions).mockReturnValue(mockActions)
+    vi.mocked(useReportsActions).mockReturnValue(
+      mockActions as unknown as ReportsActionsContextType,
+    )
 
     render(<Reports />)
     expect(screen.getAllByRole('presentation')).toBeDefined()
@@ -75,7 +84,9 @@ describe('Reports Component', () => {
       loading: false,
       reports: [],
     })
-    vi.mocked(useReportsActions).mockReturnValue(mockActions)
+    vi.mocked(useReportsActions).mockReturnValue(
+      mockActions as unknown as ReportsActionsContextType,
+    )
 
     render(<Reports />)
     expect(screen.getByText('No reports available')).toBeDefined()
