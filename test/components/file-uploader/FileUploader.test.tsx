@@ -4,11 +4,8 @@ import { FileUploader } from '@components/file-uploader/FileUploader'
 import { useDragDrop } from '@hooks/useDragDrop'
 
 vi.mock('@hooks/useDragDrop')
-vi.mock('@services/reports', () => ({
-  uploadFile: vi.fn(),
-}))
 vi.mock('@hooks/useReportsContext', () => ({
-  useReportsContext: () => ({
+  useReportsActions: () => ({
     addReport: vi.fn().mockResolvedValue({ id: '123', name: 'example.txt' }),
   }),
 }))

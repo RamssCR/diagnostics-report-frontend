@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { getReports, uploadReport } from '@services/reports'
-import { ReportsContext } from '@contexts/ReportsContext'
+import {
+  ReportsActionsContext,
+  ReportsStateContext,
+} from '@contexts/ReportsContext'
 import { ReportsProvider } from '@providers/ReportsProvider'
 
 vi.mock('@services/reports', () => ({
@@ -42,7 +45,7 @@ describe('ReportsProvider', () => {
   test('should provide reports context values', async () => {
     render(
       <ReportsProvider>
-        <ReportsContext.Consumer>
+        <ReportsStateContext.Consumer>
           {(value) => (
             <>
               <div data-testid="reports">
@@ -52,7 +55,7 @@ describe('ReportsProvider', () => {
               <div data-testid="loading">{String(value?.loading)}</div>
             </>
           )}
-        </ReportsContext.Consumer>
+        </ReportsStateContext.Consumer>
       </ReportsProvider>,
     )
 
@@ -68,7 +71,7 @@ describe('ReportsProvider', () => {
   test('should add a report when addReport is called', async () => {
     render(
       <ReportsProvider>
-        <ReportsContext.Consumer>
+        <ReportsActionsContext.Consumer>
           {(value) => {
             return (
               <button
@@ -78,7 +81,7 @@ describe('ReportsProvider', () => {
               </button>
             )
           }}
-        </ReportsContext.Consumer>
+        </ReportsActionsContext.Consumer>
       </ReportsProvider>,
     )
 
@@ -90,24 +93,27 @@ describe('ReportsProvider', () => {
   test('should filter reports by name when filterByName is called', async () => {
     render(
       <ReportsProvider>
-        <ReportsContext.Consumer>
-          {(value) => {
-            return (
-              <>
-                <input
-                  type="text"
-                  placeholder="Filter by name"
-                  onChange={(e) => value?.filterByName(e.target.value)}
-                />
-                <div data-testid="reports-count">{value?.counter}</div>
-              </>
-            )
-          }}
-        </ReportsContext.Consumer>
+        <ReportsActionsContext.Consumer>
+          {(actions) => (
+            <ReportsStateContext.Consumer>
+              {(state) => {
+                return (
+                  <>
+                    <input
+                      type="text"
+                      placeholder="Filter by name"
+                      onChange={(e) => actions?.filterByName(e.target.value)}
+                    />
+                    <div data-testid="reports-count">{state?.counter}</div>
+                  </>
+                )
+              }}
+            </ReportsStateContext.Consumer>
+          )}
+        </ReportsActionsContext.Consumer>
       </ReportsProvider>,
     )
 
-    // wait until initial reports are loaded
     await waitFor(() => {
       expect(screen.getByTestId('reports-count').textContent).toBe('2')
     })

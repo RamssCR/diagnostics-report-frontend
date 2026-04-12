@@ -9,7 +9,7 @@ vi.mock('@services/reports', () => ({
 }))
 
 vi.mock('@hooks/useReportsContext', () => ({
-  useReportsContext: () => ({
+  useReportsActions: () => ({
     addReport: uploadReport,
   }),
 }))

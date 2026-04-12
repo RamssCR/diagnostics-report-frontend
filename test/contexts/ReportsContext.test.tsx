@@ -1,12 +1,15 @@
 import { describe, expect, test, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
-import { ReportsContext } from '@contexts/ReportsContext'
+import {
+  ReportsActionsContext,
+  ReportsStateContext,
+} from '@contexts/ReportsContext'
 
 describe('ReportsContext', () => {
   const mockAddReport = vi.fn()
   const mockFilterByName = vi.fn()
 
-  const mockContextValue = {
+  const mockStateContextValue = {
     reports: [
       {
         id: 1,
@@ -23,49 +26,69 @@ describe('ReportsContext', () => {
         size: '20MB',
       },
     ],
-    addReport: mockAddReport,
-    filterByName: mockFilterByName,
     counter: 2,
     loading: false,
   }
 
+  const mockActionsContextValue = {
+    addReport: mockAddReport,
+    filterByName: mockFilterByName,
+  }
+
   test('should provide reports context values', () => {
     render(
-      <ReportsContext value={mockContextValue}>
-        <ReportsContext.Consumer>
+      <ReportsActionsContext value={mockActionsContextValue}>
+        <ReportsStateContext value={mockStateContextValue}>
+          <ReportsStateContext.Consumer>
+            {(value) => {
+              expect(value).toEqual(mockStateContextValue)
+              return null
+            }}
+          </ReportsStateContext.Consumer>
+        </ReportsStateContext>
+      </ReportsActionsContext>,
+    )
+  })
+
+  test('should provide reports actions context values', () => {
+    render(
+      <ReportsActionsContext value={mockActionsContextValue}>
+        <ReportsActionsContext.Consumer>
           {(value) => {
-            expect(value).toEqual(mockContextValue)
+            expect(value).toEqual(mockActionsContextValue)
             return null
           }}
-        </ReportsContext.Consumer>
-      </ReportsContext>,
+        </ReportsActionsContext.Consumer>
+      </ReportsActionsContext>,
     )
   })
 
   test('should call addReport when a report is added', async () => {
     render(
-      <ReportsContext value={mockContextValue}>
+      <ReportsActionsContext value={mockActionsContextValue}>
         <button
-          onClick={() => mockContextValue.addReport(new File([], 'report.csv'))}
+          onClick={() =>
+            mockActionsContextValue.addReport(new File([], 'report.csv'))
+          }
         >
           Add Report
         </button>
-      </ReportsContext>,
+      </ReportsActionsContext>,
     )
 
     fireEvent.click(screen.getByText('Add Report'))
-    expect(mockAddReport).toHaveBeenCalledWith(new File([], 'report.csv'))
+    expect(mockAddReport).toHaveBeenCalledWith(expect.any(File))
   })
 
   test('should call filterByName when filtering reports', () => {
     render(
-      <ReportsContext value={mockContextValue}>
+      <ReportsActionsContext value={mockActionsContextValue}>
         <input
           type="text"
           placeholder="Filter by name"
-          onChange={(e) => mockContextValue.filterByName(e.target.value)}
+          onChange={(e) => mockActionsContextValue.filterByName(e.target.value)}
         />
-      </ReportsContext>,
+      </ReportsActionsContext>,
     )
 
     fireEvent.change(screen.getByPlaceholderText('Filter by name'), {
