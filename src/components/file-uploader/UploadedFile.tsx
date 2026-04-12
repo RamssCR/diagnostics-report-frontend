@@ -4,7 +4,7 @@ import { Button } from '@components/ui/Button'
 import { Spinner } from '@components/ui/Spinner'
 import { formatBytes } from '@utils/formatters'
 import { toast } from 'sonner'
-import { useReportsContext } from '@hooks/useReportsContext'
+import { useReportsActions } from '@hooks/useReportsContext'
 import { getFileStrategy } from '@helpers/fileStrategy'
 
 type UploadedFileProps = {
@@ -18,7 +18,7 @@ type UploadedFileProps = {
  * @returns JSX.Element representing the uploaded file with its name, size, and a remove button.
  */
 export default function UploadedFile({ file, onRemove }: UploadedFileProps) {
-  const { addReport } = useReportsContext()
+  const { addReport } = useReportsActions()
   const [isPending, startTransition] = useTransition()
   const [fileStatus, setFileStatus] = useState<Record<string, boolean>>({
     loading: false,

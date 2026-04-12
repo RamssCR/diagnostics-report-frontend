@@ -3,14 +3,15 @@ import { Header } from './Header'
 import { ReportCounter } from './ReportCounter'
 import { ReportItem } from './ReportItem'
 import { SearchBar } from './SearchBar'
-import { useReportsContext } from '@hooks/useReportsContext'
+import { useReportsActions, useReportsState } from '@hooks/useReportsContext'
 
 /**
  * The main component for displaying and managing reports.
  * @returns The reports section.
  */
 export const Reports = () => {
-  const { counter, filterByName, loading, reports } = useReportsContext()
+  const { counter, loading, reports } = useReportsState()
+  const { filterByName } = useReportsActions()
 
   return (
     <section className="w-full flex flex-col gap-4 mt-10">

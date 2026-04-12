@@ -1,7 +1,10 @@
-import { type ReactNode, useMemo, useState } from 'react'
+import { type ReactNode, useCallback, useMemo, useState } from 'react'
 import { getReports, uploadReport } from '@services/reports'
 import type { Report } from '@schemas/reports'
-import { ReportsContext } from '@contexts/ReportsContext'
+import {
+  ReportsActionsContext,
+  ReportsStateContext,
+} from '@contexts/ReportsContext'
 import { useApi } from '@hooks/useApi'
 
 /**
@@ -31,29 +34,38 @@ export const ReportsProvider = ({ children }: { children: ReactNode }) => {
    * @param file - The report file to be uploaded.
    * @returns A promise that resolves when the report is successfully uploaded and added to the list.
    */
-  const addReport = async (file: File) => {
+  const addReport = useCallback(async (file: File) => {
     const report = await uploadReport(file)
     setReports((prev) => [...prev, report])
-  }
+  }, [])
 
   /**
    * Filters the reports by name based on the provided query string.
    * @param name - The query string to filter the reports by name.
    * @returns void - Updates the filterQuery state, which triggers the filteredReports to update accordingly.
    */
-  const filterByName = (name: string) => setFilterQuery(name)
+  const filterByName = useCallback((name: string) => setFilterQuery(name), [])
+
+  const stateValue = useMemo(
+    () => ({
+      counter: filteredReports.length,
+      loading,
+      reports: filteredReports,
+    }),
+    [filteredReports, loading],
+  )
+
+  const actionsValue = useMemo(
+    () => ({
+      addReport,
+      filterByName,
+    }),
+    [addReport, filterByName],
+  )
 
   return (
-    <ReportsContext
-      value={{
-        addReport,
-        counter: filteredReports.length,
-        filterByName,
-        loading,
-        reports: filteredReports,
-      }}
-    >
-      {children}
-    </ReportsContext>
+    <ReportsActionsContext value={actionsValue}>
+      <ReportsStateContext value={stateValue}>{children}</ReportsStateContext>
+    </ReportsActionsContext>
   )
 }
