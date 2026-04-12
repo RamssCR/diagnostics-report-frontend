@@ -26,12 +26,12 @@ export const ReportItem = ({ date, name, size, type }: Report) => {
           </h3>
           <section className="flex items-center gap-4">
             <div className="flex items-center gap-1.5">
-              <HardDrive className="size-4 text-muted-fg/75" />
-              <span className="text-xs text-muted-fg/75">{size}</span>
+              <HardDrive className="size-4 text-muted-fg/95" />
+              <span className="text-xs text-muted-fg/95">{size}</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <Calendar className="size-4 text-muted-fg/75" />
-              <span className="text-xs text-muted-fg/75">
+              <Calendar className="size-4 text-muted-fg/95" />
+              <span className="text-xs text-muted-fg/95">
                 {formatDate(date)}
               </span>
             </div>
